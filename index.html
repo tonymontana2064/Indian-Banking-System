@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust in Crisis | CORE MEDIA Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink: #0d0d0d;
+  --paper: #f5f0e8;
+  --cream: #faf7f2;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --gold-pale: #f0e4b8;
+  --red: #8b1a1a;
+  --red-light: #c0392b;
+  --blue-deep: #0f2540;
+  --blue-mid: #1a3a5c;
+  --blue-light: #2e6da4;
+  --slate: #3a4a5c;
+  --grey: #6b7280;
+  --grey-light: #d1d5db;
+  --border: #ccc5b0;
+  --rule: #8b860b55;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --max-w: 860px;
+  --wide-w: 1100px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.78;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── MASTHEAD ─────────────────────────────── */
+.masthead {
+  background: var(--blue-deep);
+  border-bottom: 3px solid var(--gold);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+.masthead-inner {
+  max-width: var(--wide-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.masthead-logo {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.masthead-logo span {
+  color: var(--gold-light);
+}
+.masthead-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.08em;
+}
+
+/* ─── PROGRESS BAR ──────────────────────────── */
+.progress-bar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 0%;
+  z-index: 99;
+  transition: width 0.1s linear;
+}
+
+/* ─── HERO ──────────────────────────────────── */
+.hero {
+  background: var(--blue-deep);
+  padding: 6rem 2rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(180,135,11,0.12) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.02) 39px,
+      rgba(255,255,255,0.02) 40px
+    );
+  pointer-events: none;
+}
+.hero-category {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.7s 0.2s forwards;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s 0.35s forwards;
+}
+.hero-title em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: rgba(255,255,255,0.65);
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-rule {
+  width: 80px;
+  height: 2px;
+  background: var(--gold);
+  margin: 2rem auto;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-opening-quote {
+  max-width: 650px;
+  margin: 0 auto 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-style: italic;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.55;
+  position: relative;
+  padding: 0 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+.hero-opening-quote::before {
+  content: '\201C';
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: 0.4;
+  position: absolute;
+  top: -1.5rem;
+  left: -0.5rem;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.hero-byline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.85s forwards;
+}
+.hero-byline strong {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ─── TOC ───────────────────────────────────── */
+.toc-wrapper {
+  background: var(--paper);
+  border-top: 4px solid var(--gold);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem;
+}
+.toc-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.toc-heading {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.4rem 2rem;
+  list-style: none;
+  counter-reset: toc-counter;
+}
+.toc-grid li {
+  counter-increment: toc-counter;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.toc-grid li::before {
+  content: counter(toc-counter, upper-roman);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  min-width: 24px;
+}
+.toc-grid a {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--slate);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--border);
+  transition: color 0.2s;
+}
+.toc-grid a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ─── ARTICLE BODY ──────────────────────────── */
+.article-body {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 5rem 2rem 2rem;
+}
+
+/* ─── SECTION HEADINGS ──────────────────────── */
+.part-header {
+  margin: 5rem 0 2.5rem;
+  padding: 2.5rem 0 1.5rem;
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+.part-header::before {
+  content: attr(data-part);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.part-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--blue-deep);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.section-h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--blue-mid);
+  margin: 3rem 0 1rem;
+  line-height: 1.2;
+}
+.section-h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin: 2rem 0 0.7rem;
+  font-style: italic;
+}
+
+/* ─── PROSE ─────────────────────────────────── */
+p {
+  margin-bottom: 1.3em;
+  text-align: justify;
+  hyphens: auto;
+}
+.lead {
+  font-size: 1.22rem;
+  line-height: 1.7;
+  color: var(--slate);
+  border-left: 3px solid var(--gold);
+  padding-left: 1.4rem;
+  margin: 2rem 0;
+}
+
+/* ─── PULL QUOTE ─────────────────────────────── */
+.pull-quote {
+  margin: 3.5rem -2rem;
+  padding: 2.5rem 3rem;
+  background: var(--blue-deep);
+  position: relative;
+  overflow: hidden;
+}
+.pull-quote::before {
+  content: '\201C';
+  font-size: 10rem;
+  color: var(--gold);
+  opacity: 0.1;
+  position: absolute;
+  top: -2rem;
+  left: 1rem;
+  font-family: var(--font-display);
+  line-height: 1;
+  pointer-events: none;
+}
+.pull-quote blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-style: italic;
+  color: #fff;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+.pull-quote cite {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+  margin-top: 1rem;
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+/* ─── CALLOUT / INFOBOX ─────────────────────── */
+.callout {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 1.5rem 1.8rem;
+  margin: 2.5rem 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1.5rem;
+  align-items: start;
+}
+.callout-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+  padding-top: 0.15rem;
+}
+.callout-body {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--slate);
+}
+.callout-body strong { color: var(--ink); }
+
+/* ─── STAT CARDS ─────────────────────────────── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+.stat-card {
+  background: var(--blue-deep);
+  padding: 1.5rem 1.2rem;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.stat-card.visible { opacity: 1; transform: none; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ─── DATA TABLES ───────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 2.5rem 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-family: var(--font-body);
+}
+.data-table caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: left;
+  padding: 0.8rem 1.2rem 0.4rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.data-table thead th {
+  background: var(--blue-deep);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.2rem;
+  text-align: left;
+}
+.data-table tbody tr:nth-child(even) { background: var(--paper); }
+.data-table tbody tr:nth-child(odd) { background: var(--cream); }
+.data-table tbody tr:hover { background: var(--gold-pale); }
+.data-table td {
+  padding: 0.75rem 1.2rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+.data-table td:first-child {
+  font-weight: 600;
+  color: var(--blue-mid);
+  white-space: nowrap;
+}
+.data-table .tag-red { color: var(--red-light); font-weight: 600; }
+.data-table .tag-green { color: #2d6a4f; font-weight: 600; }
+
+/* ─── CHART CONTAINERS ──────────────────────── */
+.chart-block {
+  margin: 3rem 0;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  padding: 2rem;
+}
+.chart-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* ─── TIMELINE ──────────────────────────────── */
+.timeline {
+  margin: 2.5rem 0;
+  position: relative;
+  padding-left: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), rgba(184,134,11,0.2));
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.tl-item.visible { opacity: 1; transform: none; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.tl-year {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+.tl-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue-deep);
+  margin-bottom: 0.4rem;
+}
+.tl-body {
+  font-size: 0.92rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+/* ─── CRISIS CARD ───────────────────────────── */
+.crisis-card {
+  margin: 2rem 0;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--red);
+  background: #fff8f6;
+  padding: 1.8rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.crisis-card::after {
+  content: attr(data-num);
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--red);
+  opacity: 0.04;
+  position: absolute;
+  right: 1rem;
+  top: -0.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.crisis-card-year {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red-light);
+  margin-bottom: 0.5rem;
+}
+.crisis-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+.crisis-card-body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+/* ─── MONEY FLOW VISUAL ─────────────────────── */
+.money-flow {
+  margin: 2.5rem 0;
+  background: var(--blue-deep);
+  padding: 2.5rem 2rem;
+  overflow-x: auto;
+}
+.money-flow-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.flow-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  min-width: 700px;
+}
+.flow-node {
+  text-align: center;
+  flex: 1;
+  min-width: 100px;
+}
+.flow-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  border: 2px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.6rem;
+}
+.flow-circle.rbi-node { border-color: var(--gold-light); background: rgba(184,134,11,0.15); }
+.flow-amount {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.flow-sub {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+.flow-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.flow-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+  margin-top: -1.5rem;
+}
+.flow-arrow-line {
+  width: 40px;
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+  position: relative;
+}
+.flow-arrow-line::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid rgba(255,255,255,0.3);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.flow-reserve {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: rgba(184,134,11,0.7);
+  white-space: nowrap;
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+/* ─── RESERVE GAUGE ─────────────────────────── */
+.reserve-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.gauge-card {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: var(--blue-deep);
+  border-bottom: 2px solid var(--gold);
+}
+.gauge-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.gauge-pct { font-size: 1.4rem; }
+.gauge-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.4rem;
+}
+.gauge-bar {
+  margin: 0.8rem auto 0;
+  width: 80%;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.gauge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 3px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── BDGE / TAG ────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.tag-warning { background: rgba(139,26,26,0.1); color: var(--red); border: 1px solid rgba(139,26,26,0.2); }
+.tag-info { background: rgba(46,109,164,0.1); color: var(--blue-light); border: 1px solid rgba(46,109,164,0.2); }
+.tag-neutral { background: rgba(107,114,128,0.1); color: var(--grey); border: 1px solid var(--grey-light); }
+
+/* ─── SOURCES ───────────────────────────────── */
+.sources-section {
+  background: var(--paper);
+  border-top: 3px solid var(--border);
+  padding: 4rem 2rem;
+  margin-top: 5rem;
+}
+.sources-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.sources-heading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.sources-category {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--blue-mid);
+  margin: 2rem 0 0.8rem;
+}
+.sources-list {
+  list-style: none;
+  counter-reset: src;
+}
+.sources-list li {
+  counter-increment: src;
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--slate);
+  line-height: 1.5;
+}
+.sources-list li::before {
+  content: counter(src, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  min-width: 22px;
+  padding-top: 0.15rem;
+}
+.sources-list a {
+  color: var(--blue-light);
+  text-decoration: none;
+  word-break: break-all;
+}
+.sources-list a:hover { text-decoration: underline; }
+
+/* ─── FOOTER ────────────────────────────────── */
+.site-footer {
+  background: var(--blue-deep);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-top: 2px solid var(--gold);
+}
+.footer-logo {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.08em;
+}
+
+/* ─── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ────────────────────────────── */
+@media (max-width: 640px) {
+  .reserve-gauges { grid-template-columns: 1fr 1fr; }
+  .pull-quote { margin: 2.5rem -1rem; padding: 2rem 1.5rem; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .flow-steps { min-width: 560px; }
+}
+
+/* ─── BACK-TO-TOP ───────────────────────────── */
+.back-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 42px;
+  height: 42px;
+  background: var(--blue-deep);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-decoration: none;
+  z-index: 50;
+  font-family: var(--font-mono);
+}
+.back-top.show { opacity: 1; }
+.back-top:hover { background: var(--gold); color: var(--blue-deep); }
+
+/* ─── COMPARISON GRID ───────────────────────── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.compare-col {
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+}
+.compare-col.col-a { border-top: 3px solid var(--blue-light); background: var(--cream); }
+.compare-col.col-b { border-top: 3px solid var(--red); background: #fff9f8; }
+.compare-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+.col-a .compare-col-title { color: var(--blue-light); }
+.col-b .compare-col-title { color: var(--red); }
+.compare-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--slate);
+}
+.compare-row::before {
+  content: '▸';
+  color: var(--grey);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 580px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-logo">CORE <span>MEDIA</span> BLOG</div>
+    <div class="masthead-meta">Category: Finance &amp; Banking &nbsp;|&nbsp; Published: April 16, 2026</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-category">Finance &amp; Banking &nbsp;/&nbsp; Analytical Report &nbsp;/&nbsp; Indian Banking System</div>
+  <h1 class="hero-title">Trust <em>in</em><br>Crisis</h1>
+  <p class="hero-subtitle">A Comprehensive Analysis of the Indian Banking System<br>From the Bank of Hindustan (1770) to the HDFC Crisis of 2026</p>
+  <div class="hero-rule"></div>
+  <div class="hero-opening-quote">
+    "In banking or insurance, trust is the only thing you have to sell."
+  </div>
+  <div class="hero-byline">
+    Written by <strong>Tony Montana</strong> &nbsp;|&nbsp; CORE MEDIA Blog &nbsp;|&nbsp; Published: 16 April, 2026
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc-wrapper">
+  <div class="toc-inner">
+    <div class="toc-heading">Contents</div>
+    <ul class="toc-grid">
+      <li><a href="#preface">Preface: When the Chairman Walks Out</a></li>
+      <li><a href="#part1">The Origins — Where Indian Banking Began</a></li>
+      <li><a href="#part2">How Banks Work — Deposits, Lending & Interest</a></li>
+      <li><a href="#part3">The Fractional Reserve System — CRR, SLR &amp; Money Flow</a></li>
+      <li><a href="#part4">Bonds, Capital Instruments &amp; the AT1 Crisis</a></li>
+      <li><a href="#part5">Bancassurance — Banks Merging with Insurance</a></li>
+      <li><a href="#part6">The Deposit Landscape of Indian Banking</a></li>
+      <li><a href="#part7">Trust in Crisis — Systemic Failure of Banking Ethics</a></li>
+      <li><a href="#part8">The HDFC Bank Crucible — Specific Challenges</a></li>
+      <li><a href="#part9">Conclusion</a></li>
+      <li><a href="#sources">Sources &amp; Citations</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ARTICLE BODY -->
+<main class="article-body">
+
+  <!-- ─── PREFACE ─────────────────────── -->
+  <section id="preface">
+    <div class="part-header" data-part="Preface">
+      <h2>When the Chairman Walks Out</h2>
+    </div>
+
+    <p class="lead">On the night of March 18, 2026, HDFC Bank filed an exchange notification that stunned every corner of India's financial establishment.</p>
+
+    <p>Atanu Chakraborty — the bank's part-time chairman, a retired IAS officer of the Gujarat cadre, former Economic Affairs Secretary of India, and the regulatory architect who oversaw one of the most transformative mergers in Indian banking history — had resigned with immediate effect.</p>
+
+    <p>His resignation letter was brief, almost clinical in its opacity. Certain happenings and practices within the bank that he had observed over the last two years, he wrote, were not in congruence with his personal values and ethics. He did not elaborate. He refused to soften the language, rejected repeated requests from board members to stay, and would not expand on what he meant. The letter was, in his own words, self-explanatory.</p>
+
+    <p>Markets disagreed. When trading opened on March 19, HDFC Bank shares fell nearly 9% in early trade, wiping out approximately Rs. 1 lakh crore — roughly $21 billion — in market capitalisation within hours. The stock had already fallen 23% year-to-date before the resignation. It would fall further.</p>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-number">₹1L Cr</div><div class="stat-label">Market cap erased in hours</div></div>
+      <div class="stat-card"><div class="stat-number">~9%</div><div class="stat-label">Single-day share price fall</div></div>
+      <div class="stat-card"><div class="stat-number">−23%</div><div class="stat-label">YTD decline before resignation</div></div>
+      <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Senior executives terminated</div></div>
+    </div>
+
+    <p>The resignation, as it emerged over the following days, was not about one incident. Behind the opacity lay a sequence of compounding failures: regulatory restrictions on HDFC Bank's Dubai branch by the Dubai Financial Services Authority (DFSA); the alleged mis-selling of Credit Suisse Additional Tier-1 (AT1) bonds to NRI clients who were told the product was as safe as a fixed deposit; the termination of three senior international executives including the compliance officer and chief internal auditor; a boardroom power struggle with CEO Sashidhar Jagdishan over strategic direction and leadership succession; and a growing incongruence — as Chakraborty himself described it — between the conduct of a powerful institution and the ethical standards its independent governance was supposed to safeguard.</p>
+
+    <div class="pull-quote">
+      <blockquote>It was not the story of one bank's misconduct. It was a mirror held up to the Indian banking system.</blockquote>
+      <cite>— Tony Montana, CORE MEDIA Blog</cite>
+    </div>
+
+    <p>This report does not treat the HDFC episode as an isolated scandal. It treats it as what it is: the latest and most dramatic expression of a systemic condition that runs through the history, structure, mechanics, and culture of Indian banking. To understand why Chakraborty walked out, and why it matters, we must first understand what banking in India is, where it came from, how it works, and what it has consistently failed to protect — namely, the trust of the people whose money it holds.</p>
+  </section>
+
+  <!-- ─── PART I ──────────────────────── -->
+  <section id="part1">
+    <div class="part-header" data-part="Part I">
+      <h2>The Origins — Where Indian Banking Began</h2>
+    </div>
+
+    <h3 class="section-h3">1.1 The First Bank of India: Bank of Hindustan (1770)</h3>
+
+    <p>Modern banking in India did not emerge from indigenous commerce. It was imported — deliberately, instrumentally, and in service of empire. The first institution recognisable as a Western-style bank on Indian soil was the Bank of Hindustan, established in 1770 in Calcutta by the agency house of Alexander and Company. Calcutta was then the administrative capital of British India and the most commercially active port in the subcontinent, owing to the East India Company's domination of trade routes connecting Britain, Bengal, and the broader Indian Ocean economy.</p>
+
+    <p>The Bank of Hindustan accepted deposits, issued notes, and extended credit — the three pillars of modern commercial banking. It operated under European management and primarily served the British mercantile community and the East India Company's commercial interests. Yet despite its relatively long operational life — it survived the Recession of 1819, the failure of Palmer and Company, and the Banking Crisis of 1832 — it was ultimately liquidated between 1829 and 1832. The institution left no successor. Its end was as abrupt as its beginning.</p>
+
+    <p>A year after the Bank of Hindustan's establishment came the General Bank of India (1786), which failed just five years later in 1791. These early failures were instructive. Indian banking in its infancy was plagued by the same vulnerabilities that haunt it still: poor risk management, weak internal controls, concentrated credit exposures, and an absence of regulatory oversight. The template was set not by prudence but by extraction.</p>
+
+    <div class="callout">
+      <div class="callout-label">Key Firsts</div>
+      <div class="callout-body">
+        <strong>Bank of Hindustan (1770)</strong> — First bank on Indian soil &nbsp;|&nbsp;
+        <strong>General Bank of India (1786)</strong> — Second; failed 1791 &nbsp;|&nbsp;
+        <strong>Bank of Calcutta (1806)</strong> — Later renamed Bank of Bengal; ancestor of SBI &nbsp;|&nbsp;
+        <strong>Central Bank of India (1911)</strong> — First wholly Indian-owned and managed &nbsp;|&nbsp;
+        <strong>Punjab National Bank (1895)</strong> — First purely managed by Indians; founded Lahore &nbsp;|&nbsp;
+        <strong>Reserve Bank of India (1935)</strong> — First central bank
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1770</div>
+        <div class="tl-title">Bank of Hindustan Founded</div>
+        <div class="tl-body">Established by Alexander &amp; Co. in Calcutta. First Western-style bank on Indian soil. Operated under European management for the British mercantile community. Liquidated 1829–32.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1806 – 1843</div>
+        <div class="tl-title">The Three Presidency Banks</div>
+        <div class="tl-body">Bank of Calcutta (1806), Bank of Bombay (1840), Bank of Madras (1843) established by East India Company. Functioned as quasi-central banks. Served colonial interests; excluded Indian farmers and artisans entirely.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1895 – 1911</div>
+        <div class="tl-title">The Swadeshi Banking Movement</div>
+        <div class="tl-body">Punjab National Bank (1895) and Central Bank of India (1911) established as acts of economic resistance. Over 600 banks registered pre-independence; majority failed from poor capitalisation and connected lending.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1921</div>
+        <div class="tl-title">Imperial Bank of India</div>
+        <div class="tl-body">Three Presidency Banks merged to form Imperial Bank of India. Nationalised in 1955 and renamed State Bank of India — still India's largest public sector lender.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1935</div>
+        <div class="tl-title">Reserve Bank of India Established</div>
+        <div class="tl-body">RBI established on 1 April 1935 under the RBI Act, 1934 — India's first central bank and the primary monetary authority to this day.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1969 &amp; 1980</div>
+        <div class="tl-title">Nationalisation — The Political Turn</div>
+        <div class="tl-body">Indira Gandhi nationalized 14 major banks in 1969; 6 more in 1980. Expanded rural reach but embedded political interference, poor incentives, and NPA accumulation into the system's DNA.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1991 – 1994</div>
+        <div class="tl-title">Liberalisation and Private Banking</div>
+        <div class="tl-body">1991 balance of payments crisis forced structural reforms. HDFC Bank licensed in 1994. ICICI Bank converted to universal bank in 2002. Era of competitive private banking — and the governance crises that followed.</div>
+      </div>
+    </div>
+
+    <h3 class="section-h3">1.2 The Presidency Banks and the Architecture of Colonial Finance</h3>
+    <p>The British East India Company, recognising both the strategic importance and the profitability of banking, established three Presidency Banks under royal charter. The Bank of Calcutta was founded in 1806 (soon renamed Bank of Bengal). Bank of Bombay followed in 1840 and Bank of Madras in 1843. These institutions functioned as quasi-central banks for their respective regions, holding government balances, issuing currency notes, and providing credit to British merchants and colonial enterprises.</p>
+    <p>The Presidency Banks were instruments of colonial extraction as much as they were commercial entities. Their credit flowed largely toward the British trading community, indigo planters, and jute exporters. Indian farmers, artisans, and small traders — the overwhelming majority of the subcontinent's productive population — remained entirely outside this architecture. They continued to rely on mahajans, sahukars, and informal moneylenders who charged usurious rates, sometimes exceeding 36% per annum. The duality of a formal banking system serving the colonial elite and an informal credit system exploiting the indigenous poor was established at the very foundation of Indian banking and would persist, in modified form, long after independence.</p>
+    <p>The three Presidency Banks were merged in 1921 to form the Imperial Bank of India. Upon India's independence in 1947, the Imperial Bank was nationalised in 1955 and renamed the State Bank of India, which remains the country's largest public sector lender to this day.</p>
+
+    <h3 class="section-h3">1.3 Nationalism, Swadeshi Banking, and the Pre-Independence Period</h3>
+    <p>The late 19th and early 20th centuries saw Indian entrepreneurs and nationalist leaders begin to establish banks as acts of economic resistance as much as commercial enterprise. The Central Bank of India (1911), founded by Sir Sorabji Pochkhanawala, was the first commercial bank wholly owned and managed by Indians and became a symbol of the Swadeshi movement. Allahabad Bank (1865) and Punjab National Bank (1895) preceded it, but it was Central Bank that most explicitly positioned Indian banking as an act of self-determination.</p>
+    <p>The pre-independence period also demonstrated the fragility of early Indian banking institutions. Over 600 banks were registered in the country during this phase, but the majority collapsed due to poor capitalisation, connected lending, and the absence of any depositor protection framework. The Banking Companies Act of 1949 and the Reserve Bank of India Act of 1934 provided the first coherent legislative framework for Indian banking supervision. Before these instruments, depositor money was, in effect, unprotected.</p>
+
+    <h3 class="section-h3">1.4 Nationalisation (1969 and 1980): The Political Turn</h3>
+    <p>The most dramatic restructuring of Indian banking came not from market forces but from political will. In July 1969, Prime Minister Indira Gandhi nationalized 14 major private sector banks, citing the need to mobilise deposits for productive, socially directed credit rather than allowing capital to concentrate in the hands of industrial elites. Six more banks were nationalised in 1980, bringing the total to 20. The stated objectives were financial inclusion, agricultural credit, and the extension of banking services to the rural poor.</p>
+    <p>Nationalisation achieved some of its aims. Bank branches in rural and semi-urban India expanded dramatically. Agricultural lending increased. Deposits grew. But public ownership also embedded deep structural weaknesses that persist today: political interference in lending decisions, the subordination of credit quality to government targets, high staffing costs, poor incentive structures, and the accumulation of non-performing assets — bad loans — that would eventually require periodic government recapitalisation.</p>
+    <p>The 1991 liberalisation reforms opened the door to private sector banking. HDFC Bank received its licence in 1994, ICICI Bank was converted to a universal bank in 2002, and Axis Bank (then UTI Bank) emerged as a significant private competitor. This began the era of competitive banking that would eventually produce India's largest private sector financial institutions — and the governance crises that now threaten to undermine them.</p>
+  </section>
+
+  <!-- ─── PART II ─────────────────────── -->
+  <section id="part2">
+    <div class="part-header" data-part="Part II">
+      <h2>How Banks Work — Deposits, Lending, and the Interest Mechanism</h2>
+    </div>
+
+    <h3 class="section-h3">2.1 The Core Function of a Bank</h3>
+    <p>At its most fundamental level, a bank is an intermediary institution. It accepts money from those who have surplus funds (depositors) and lends it to those who need capital (borrowers). The bank earns revenue from the spread between what it pays depositors and what it charges borrowers — the net interest margin (NIM). This spread funds the bank's operating costs, loan loss provisions, and profitability.</p>
+    <p>The simplicity of this model is deceptive. A bank's core vulnerability is that its liabilities (deposits) are largely short-term and liquid — depositors can withdraw their money on demand or at short notice — while its assets (loans) are illiquid and long-term. This maturity mismatch is the source of virtually all banking crises. When depositors lose confidence and attempt to withdraw funds simultaneously — a bank run — even a solvent institution can collapse because its assets cannot be liquidated quickly enough to meet obligations.</p>
+
+    <div class="pull-quote">
+      <blockquote>Trust, therefore, is not a peripheral feature of banking. It is the load-bearing wall.</blockquote>
+    </div>
+
+    <h3 class="section-h3">2.2 Types of Deposits</h3>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Deposit Types — Indian Banking System</caption>
+        <thead>
+          <tr><th>Deposit Type</th><th>Key Features</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Current Account (CA)</td><td>No interest paid. Used by businesses for high-frequency transactions. Unlimited withdrawals. Banks provide overdraft facilities. Demand liabilities — must be fully available at all times.</td></tr>
+          <tr><td>Savings Account (SA)</td><td>Interest paid (typically 3–4% in Indian banks). Designed for individuals. Partial liquidity. A major source of low-cost funds for banks. CASA ratio measures the combined proportion of CA + SA deposits.</td></tr>
+          <tr><td>Fixed Deposit (FD)</td><td>Locked for a fixed term — 7 days to 10 years. Higher interest than savings. Premature withdrawal incurs penalty. Among the most popular instruments for retail savings in India.</td></tr>
+          <tr><td>Recurring Deposit (RD)</td><td>Monthly contributions of a fixed amount. Interest comparable to FD. Encourages disciplined saving. Matures at end of tenure.</td></tr>
+          <tr><td>NRE / NRO / FCNR</td><td>Accounts for Non-Resident Indians. NRE and FCNR are repatriable and fully convertible. NRO accounts hold India-sourced income. FCNR deposits held in foreign currency — earn higher returns.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-h3">2.3 Types of Interest — Simple vs Compound</h3>
+    <p>Banks apply two types of interest. <strong>Simple interest</strong> is calculated only on the principal amount: <em>I = P × R × T / 100</em>. <strong>Compound interest</strong> is calculated on the principal plus accumulated interest, producing exponential growth over time: <em>A = P(1 + R/n)<sup>nT</sup></em>. In practice, Indian banks compound interest on deposits quarterly (for most FDs) and monthly for savings accounts. Loans are typically structured with Equated Monthly Instalments (EMIs) using compound interest logic, meaning early payments are interest-heavy and later payments reduce principal — the amortisation schedule.</p>
+
+    <!-- Interest comparison chart -->
+    <div class="chart-block">
+      <div class="chart-title">Simple vs. Compound Interest Growth — Rs. 1,00,000 at 7% p.a. over 10 Years</div>
+      <div class="chart-canvas-wrap" style="height:280px">
+        <canvas id="interestChart"></canvas>
+      </div>
+    </div>
+
+    <h3 class="section-h3">2.4 Types of Loans</h3>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Loan Classifications — Indian Banking System</caption>
+        <thead>
+          <tr><th>Loan Category</th><th>Description and Risk Profile</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Priority Sector Loans</td><td>Mandated by the RBI. Banks must deploy 40% of ANBC to priority sectors including agriculture, MSMEs, education, housing, and weaker sections. Failure attracts penalties and RIDF deposits.</td></tr>
+          <tr><td>Retail / Personal Loans</td><td>Unsecured consumer credit: personal loans, credit cards, auto loans, consumer durables. High yield but higher default risk. Rapid growth in this category has recently raised systemic concerns.</td></tr>
+          <tr><td>Home Loans (Housing)</td><td>Secured against property. Relatively low NPAs. Major portfolio for HDFC Bank post-merger. Long-tenure assets — 15 to 25 years — creating ALM (Asset-Liability Mismatch) risk.</td></tr>
+          <tr><td>MSME Loans</td><td>Loans to small businesses. Credit risk is high, documentation often weak. Post-COVID stress significantly elevated MSME NPAs.</td></tr>
+          <tr><td>Corporate / Large Borrowers</td><td>Term loans, working capital facilities, or structured instruments. Historically a major source of bad loans in Indian PSU banks — IL&FS, Jet Airways, Videocon, DHFL.</td></tr>
+          <tr><td>Agricultural Loans (KCC)</td><td>Crop loans and allied activity credit. Subject to political pressures including periodic loan waiver schemes that distort credit culture.</td></tr>
+          <tr><td>Loan Against Securities / FDs</td><td>Secured lending. Lower risk as the bank holds collateral. Used for margin trading, ESOP financing, and short-term business needs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── PART III ────────────────────── -->
+  <section id="part3">
+    <div class="part-header" data-part="Part III">
+      <h2>The Fractional Reserve System — CRR, SLR, and the Flow of Money</h2>
+    </div>
+
+    <h3 class="section-h3">3.1 The Regulatory Reserve Mechanics</h3>
+    <p>The Reserve Bank of India requires all scheduled commercial banks to maintain two mandatory reserves as a percentage of their Net Demand and Time Liabilities (NDTL) — effectively, the total of all deposits and borrowings that must be repaid.</p>
+    <p>The <strong>Cash Reserve Ratio (CRR)</strong> is the portion of NDTL that a bank must maintain as liquid cash reserves with the RBI — earning no interest. As of April 2026, the CRR is set at 3.00%. The <strong>Statutory Liquidity Ratio (SLR)</strong> is the portion of NDTL that banks must invest in specified liquid assets — primarily government securities (G-Secs), Treasury Bills, gold, and state development loans. As of April 2026, the SLR is set at 18.00%. Combined, banks are required to lock up 21% of their NDTL in mandatory reserves before a single rupee can be deployed as a loan.</p>
+
+    <div class="reserve-gauges">
+      <div class="gauge-card">
+        <div class="gauge-num">3<span class="gauge-pct">%</span></div>
+        <div class="gauge-label">CRR — Cash Reserve Ratio</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:0%" data-target="15"></div></div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-num">18<span class="gauge-pct">%</span></div>
+        <div class="gauge-label">SLR — Statutory Liquidity Ratio</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:0%" data-target="90"></div></div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-num">21<span class="gauge-pct">%</span></div>
+        <div class="gauge-label">Combined Reserve Requirement</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:0%" data-target="100"></div></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">RBI Parameters<br>April 2026</div>
+      <div class="callout-body">
+        <strong>CRR:</strong> 3.00% &nbsp;|&nbsp; <strong>SLR:</strong> 18.00% &nbsp;|&nbsp; <strong>Combined Reserve Requirement:</strong> 21% of NDTL<br>
+        <strong>Repo Rate:</strong> 6.00% &nbsp;|&nbsp; <strong>Reverse Repo Rate:</strong> 3.35% &nbsp;|&nbsp; <strong>Bank Rate:</strong> 6.25%
+      </div>
+    </div>
+
+    <h3 class="section-h3">3.2 The Money Multiplication Cycle — A Worked Example</h3>
+    <p>The fractional reserve banking system allows a single rupee of initial deposit to generate multiple times its face value in credit throughout the economy. The mechanism is best understood through a step-by-step illustration.</p>
+
+    <!-- Money flow visual -->
+    <div class="money-flow">
+      <div class="money-flow-title">The Flow of Money — Fractional Reserve in Action (21% Combined Reserve)</div>
+      <div style="overflow-x:auto">
+        <div class="flow-steps">
+          <div class="flow-node">
+            <div class="flow-circle">
+              <div class="flow-amount">₹10,000</div>
+              <div class="flow-sub">deposited</div>
+            </div>
+            <div class="flow-label">Customer A<br>Bank A1</div>
+            <div class="flow-reserve">Reserve: ₹2,100</div>
+          </div>
+          <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-reserve">lend ₹7,900</div></div>
+          <div class="flow-node">
+            <div class="flow-circle">
+              <div class="flow-amount">₹7,900</div>
+              <div class="flow-sub">deposited</div>
+            </div>
+            <div class="flow-label">Person B<br>Bank B1</div>
+            <div class="flow-reserve">Reserve: ₹1,659</div>
+          </div>
+          <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-reserve">lend ₹6,241</div></div>
+          <div class="flow-node">
+            <div class="flow-circle">
+              <div class="flow-amount">₹6,241</div>
+              <div class="flow-sub">deposited</div>
+            </div>
+            <div class="flow-label">Person C<br>Bank C1</div>
+            <div class="flow-reserve">Reserve: ₹1,311</div>
+          </div>
+          <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-reserve">lend ₹4,930</div></div>
+          <div class="flow-node">
+            <div class="flow-circle rbi-node">
+              <div class="flow-amount">4.76×</div>
+              <div class="flow-sub">multiplier</div>
+            </div>
+            <div class="flow-label">Theoretical<br>Total</div>
+            <div class="flow-reserve" style="color:rgba(212,160,23,0.9)">≈ ₹47,619 generated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Money Multiplication Table — 21% Combined Reserve Requirement</caption>
+        <thead>
+          <tr><th>Round</th><th>Deposit Received</th><th>Reserve Set Aside (21%)</th><th>Amount Lent (79%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Round 1 — Bank A1</td><td>₹10,000.00</td><td>₹2,100.00</td><td>₹7,900.00</td></tr>
+          <tr><td>Round 2 — Bank B1</td><td>₹7,900.00</td><td>₹1,659.00</td><td>₹6,241.00</td></tr>
+          <tr><td>Round 3 — Bank C1</td><td>₹6,241.00</td><td>₹1,310.61</td><td>₹4,930.39</td></tr>
+          <tr><td>Round 4 — Bank D1</td><td>₹4,930.39</td><td>₹1,035.38</td><td>₹3,895.01</td></tr>
+          <tr><td>Round 5 — Bank E1</td><td>₹3,895.01</td><td>₹817.95</td><td>₹3,077.06</td></tr>
+          <tr><td style="color:var(--grey);font-weight:normal;font-style:italic" colspan="4">… cycle continues …</td></tr>
+          <tr><td><strong>TOTAL (Theoretical)</strong></td><td><strong>≈ ₹47,619.05</strong></td><td><strong>≈ ₹10,000.00</strong></td><td><strong>≈ ₹37,619.05</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Money multiplier chart -->
+    <div class="chart-block">
+      <div class="chart-title">Cumulative Credit Generated — First 5 Rounds of Money Multiplication</div>
+      <div class="chart-canvas-wrap" style="height:280px">
+        <canvas id="multiplierChart"></canvas>
+      </div>
+    </div>
+
+    <p>The theoretical money multiplier in this system is 1 / Reserve Ratio = 1 / 0.21 = <strong>4.76×</strong>. This means Rs. 10,000 of initial deposit can ultimately generate nearly Rs. 47,619 in total money supply within the banking system. This is not a flaw; it is the designed mechanism by which banks amplify capital to support economic activity.</p>
+    <p>However, the same mechanism that magnifies prosperity also amplifies systemic risk. When credit conditions tighten, the multiplier works in reverse. Banks call in loans, reduce lending, and hoard reserves. Credit contraction cascades through the system. Businesses fail. Consumers default. What enters as prudence at the individual bank level can produce a systemic credit crunch — exactly what the 2008 Global Financial Crisis demonstrated at scale.</p>
+    <p>The CRR and SLR are thus not merely accounting requirements. They are the governor on a powerful engine — designed to ensure that when the engine accelerates, it does not fly apart. The RBI calibrates these ratios actively as a tool of monetary policy, reducing them to inject liquidity (stimulus) and raising them to tighten credit (inflation management).</p>
+  </section>
+
+  <!-- ─── PART IV ─────────────────────── -->
+  <section id="part4">
+    <div class="part-header" data-part="Part IV">
+      <h2>Bonds, Capital Instruments, and the AT1 Crisis</h2>
+    </div>
+
+    <h3 class="section-h3">4.1 What is a Bond?</h3>
+    <p>A bond is a fixed-income debt instrument through which an issuer (government, corporation, or bank) borrows money from investors for a specified period, agreeing to pay periodic interest (coupon payments) and to return the principal at maturity. Bonds are certificates of debt — legally binding obligations of the issuer to the bondholder.</p>
+    <p>The yield of a bond is its effective annual return, calculated as the coupon payment divided by the bond's market price. Bond prices and yields move inversely: when yields rise (because interest rates go up or creditworthiness deteriorates), bond prices fall, and vice versa. This inverse relationship is the foundation of all fixed-income mathematics.</p>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Types of Bonds</caption>
+        <thead><tr><th>Bond Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Government Securities (G-Secs)</td><td>Issued by Government of India. Zero default risk (sovereign credit). Serve as SLR asset for banks. Maturity: 91 days (T-Bills) to 40 years. Yield benchmarks for all other debt.</td></tr>
+          <tr><td>State Development Loans (SDLs)</td><td>Issued by state governments. Slightly higher yield than central G-Secs. Also eligible for SLR maintenance.</td></tr>
+          <tr><td>Corporate Bonds</td><td>Issued by private companies. Rated by CRISIL, ICRA, CARE. Higher yield than G-Secs; higher credit risk. Unsecured debentures carry no collateral.</td></tr>
+          <tr><td>Infrastructure Bonds</td><td>Issued by public-sector entities like NHAI, REC, PFC. Tax benefits available. Long-tenure instruments for infrastructure financing.</td></tr>
+          <tr><td>Convertible Bonds / FCCBs</td><td>Can be converted into equity at a specified price and date. Foreign Currency Convertible Bonds popular with Indian corporates for offshore fundraising.</td></tr>
+          <tr><td>Zero-Coupon Bonds</td><td>Issued at a discount; no periodic interest. Full face value paid at maturity. The difference between purchase price and redemption value is the return.</td></tr>
+          <tr><td><span class="tag tag-warning">High Risk</span> AT1 / Perpetual Bonds</td><td>No fixed maturity. Used by banks to raise Basel III Tier-1 capital. High coupon; high risk. Principal can be written down to zero in a stress scenario.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-h3">Government Bonds vs. Private Bonds: A Structural Comparison</h3>
+
+    <div class="compare-grid">
+      <div class="compare-col col-a">
+        <div class="compare-col-title">Government Bonds (G-Secs)</div>
+        <div class="compare-row">Near-zero default risk — backed by sovereign guarantee</div>
+        <div class="compare-row">Lowest yield in the market — sets the benchmark rate</div>
+        <div class="compare-row">High liquidity — large active secondary market</div>
+        <div class="compare-row">Regulated by RBI through primary dealer system</div>
+        <div class="compare-row">SLR eligible — banks must hold as mandatory reserves</div>
+        <div class="compare-row">Investors: banks, insurance firms, pension funds, RBI OMOs</div>
+        <div class="compare-row">Interest taxable; securities transactions exempt</div>
+      </div>
+      <div class="compare-col col-b">
+        <div class="compare-col-title">Private / Corporate Bonds</div>
+        <div class="compare-row">Varies; rated AAA down to D — substantial default risk</div>
+        <div class="compare-row">Higher yield — spread premium over G-Sec benchmark</div>
+        <div class="compare-row">Lower liquidity — illiquid for mid-tier issuers</div>
+        <div class="compare-row">Regulated by SEBI — listing and disclosure norms</div>
+        <div class="compare-row">Not SLR eligible</div>
+        <div class="compare-row">Investors: mutual funds, HNIs, retail investors</div>
+        <div class="compare-row">Interest taxable; capital gains applicable on sale</div>
+      </div>
+    </div>
+
+    <h3 class="section-h3">4.2 AT1 Bonds — The Instrument That Broke Trust</h3>
+    <p>Additional Tier-1 (AT1) bonds sit at the most dangerous intersection of fixed income and equity. They were created under the Basel III capital framework, introduced globally after the 2008 financial crisis, to ensure that banks maintain sufficient loss-absorbing capital without drawing on taxpayer bailouts. Under Basel III, a bank's capital structure consists of Common Equity Tier-1 (CET1), Additional Tier-1 (AT1), and Tier-2 (T2) capital. AT1 instruments are designed to absorb losses before Tier-2 capital but after equity.</p>
+    <p>What makes AT1 bonds structurally hazardous is their combination of features: they carry no fixed maturity date (perpetual); they allow coupon payments to be skipped at the issuer's discretion without triggering a technical default; and, most critically, they contain a bail-in clause — if the bank's Common Equity Tier-1 ratio falls below a prescribed regulatory threshold (typically 5.5% in India), the bonds can be written down to zero, delivering a total capital loss to bondholders. In a liquidation scenario, AT1 holders rank below all other creditors — but they are often marketed, particularly in developing markets, as high-yield fixed deposits.</p>
+
+    <h4 class="section-h4">The Global AT1 Shock — A Timeline of Disasters</h4>
+
+    <div class="crisis-card" data-num="1">
+      <div class="crisis-card-year">Yes Bank, India — March 2020</div>
+      <div class="crisis-card-title">₹8,415 Crore Written Off Overnight</div>
+      <div class="crisis-card-body">RBI-orchestrated rescue of Yes Bank. AT1 bonds worth Rs. 8,415 crore written off entirely. Retail investors — many told these were superior fixed deposits — suffered total capital loss. Bondholders challenged the write-off in Bombay High Court, which ruled in their favour. RBI and Yes Bank challenged; the case reached the Supreme Court and remains pending as of 2026.</div>
+    </div>
+
+    <div class="crisis-card" data-num="2">
+      <div class="crisis-card-year">Credit Suisse, Switzerland — March 2023</div>
+      <div class="crisis-card-title">$17–20 Billion Erased — Creditor Hierarchy Inverted</div>
+      <div class="crisis-card-body">Swiss regulator FINMA ordered the write-off of approximately $17–20 billion in Credit Suisse AT1 bonds as part of the emergency UBS acquisition. In an unprecedented reversal of creditor hierarchy, equity shareholders received some value while AT1 bondholders received nothing. Triggered global shock and a 15% fall in the Invesco AT1 Capital Bond ETF. Swiss Federal Administrative Court later ruled the write-off unlawful — a finding FINMA and UBS have appealed to Switzerland's Supreme Court.</div>
+    </div>
+
+    <div class="crisis-card" data-num="3">
+      <div class="crisis-card-year">HDFC Bank / Dubai — 2018–2026</div>
+      <div class="crisis-card-title">Mis-Selling to NRI Clients — The Chairman Resigns</div>
+      <div class="crisis-card-body">HDFC Bank's Dubai and Bahrain branches allegedly sold Credit Suisse AT1 bonds to NRI clients as safe, capital-protected alternatives to FCNR deposits. Clients were misled about the nature of the instrument; relationship managers allegedly inflated income documentation and obtained signatures on pre-filled forms. When Credit Suisse collapsed in 2023, clients lost 100% of invested principal. The DFSA barred HDFC Bank's DIFC branch in September 2025. Three senior executives terminated March 20–21, 2026. Chairman Chakraborty resigned March 18 citing ethical handling of these matters.</div>
+    </div>
+
+    <!-- AT1 shock chart -->
+    <div class="chart-block">
+      <div class="chart-title">AT1 Bond Write-Off Impact — Global Comparison</div>
+      <div class="chart-canvas-wrap" style="height:260px">
+        <canvas id="at1Chart"></canvas>
+      </div>
+    </div>
+
+    <h4 class="section-h4">AT1 Bonds vs. Regular Bonds — Comparison</h4>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>AT1 Bonds vs. Regular Bonds — Side by Side</caption>
+        <thead><tr><th>Parameter</th><th>Regular Bond</th><th>AT1 Bond</th></tr></thead>
+        <tbody>
+          <tr><td>Maturity</td><td>Fixed (1–30 years)</td><td class="tag-red">Perpetual — no fixed maturity</td></tr>
+          <tr><td>Coupon</td><td>Contractually obligated</td><td class="tag-red">Discretionary; bank can skip</td></tr>
+          <tr><td>Principal Safety</td><td>High (unless default)</td><td class="tag-red">Can be written to zero by regulator</td></tr>
+          <tr><td>Creditor Rank</td><td>Senior to equity and AT1</td><td class="tag-red">Junior to all; senior only to equity</td></tr>
+          <tr><td>Yield</td><td>Lower (lower risk)</td><td>Higher (risk premium)</td></tr>
+          <tr><td>Basel III Classification</td><td>N/A</td><td>Tier-1 capital for issuing bank</td></tr>
+          <tr><td>Suitable Investor</td><td>Conservative income investors</td><td class="tag-red">Sophisticated institutional only</td></tr>
+          <tr><td>Indian Regulatory Min.</td><td>No minimum</td><td>Rs. 1 crore minimum (post-Yes Bank)</td></tr>
+          <tr><td>Triggered Loss Scenarios</td><td>Only upon default/liquidation</td><td class="tag-red">CET1 breach, PONV, or regulator discretion</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The AT1 instrument was a weapon handed to regulators and bank management — one that, as Yes Bank and Credit Suisse demonstrated, can be pointed at investors without warning. In India's banking sector, the weapon has now been fired twice (Yes Bank 2020; HDFC/Credit Suisse 2026 mis-selling), and the targets in both cases were retail investors who were not equipped to understand what they were holding.</p>
+  </section>
+
+  <!-- ─── PART V ──────────────────────── -->
+  <section id="part5">
+    <div class="part-header" data-part="Part V">
+      <h2>Bancassurance — Banks Merging with Insurance</h2>
+    </div>
+
+    <h3 class="section-h3">5.1 The Logic of Integration</h3>
+    <p>The convergence of banking and insurance is not accidental. It follows a strategic logic called bancassurance — a model in which banks distribute insurance products (life, health, general) through their retail branch and digital networks, leveraging existing customer relationships to cross-sell and deepening revenue diversification. For banks with large retail deposit bases, insurance distribution provides fee income that is stable, capital-light, and relatively uncorrelated with credit cycles.</p>
+    <p>For insurance companies, the distribution advantage is transformative. India's insurance penetration — life insurance premium as a percentage of GDP — stood at approximately 3.2% in 2023, well below the global average of 7%. The primary reason is distribution reach: independent insurance agents have never penetrated India's semi-urban and rural markets at scale. Bank branches, by contrast, exist in every town. Bancassurance exploits this reach.</p>
+
+    <!-- Insurance penetration chart -->
+    <div class="chart-block">
+      <div class="chart-title">Insurance Penetration (Life Premium as % of GDP) — India vs. Global Average</div>
+      <div class="chart-canvas-wrap" style="height:260px">
+        <canvas id="insuranceChart"></canvas>
+      </div>
+    </div>
+
+    <h3 class="section-h3">5.2 The HDFC Ecosystem — A Case Study in Vertical Integration</h3>
+    <p>The HDFC Group, before and after its landmark 2023 merger, represented the most comprehensive example of financial conglomerate integration in Indian financial history. The group's structure brought together HDFC Bank (deposits and lending), HDFC Life Insurance (life insurance), HDFC ERGO (general insurance), HDFC Mutual Fund (asset management), HDFC Securities (broking), and HDB Financial Services (non-banking finance). The $40 billion merger of HDFC Ltd with HDFC Bank in July 2023 collapsed the parent housing finance company into the bank, creating a combined entity with a balance sheet exceeding Rs. 27 lakh crore.</p>
+    <p>This vertical integration creates formidable competitive advantages. A customer opening a salary account at HDFC Bank can, within the same branch visit or mobile app session, be cross-sold term insurance (HDFC Life), home loan protection (HDFC ERGO), a mutual fund SIP (HDFC Mutual Fund), and a securities trading account (HDFC Securities). Each product deepens the customer relationship and generates fee revenue that sits atop the lending margin.</p>
+    <p>However, the same integration creates structural risks that are only now becoming visible. When the bank faces governance stress — as the Chakraborty resignation demonstrated — the contagion is not confined to the bank's balance sheet. HDFC Life, HDFC ERGO, and HDFC Mutual Fund are all exposed to reputational damage. The NRI clients mis-sold AT1 bonds through the Dubai branch were not merely bank customers: they were comprehensive HDFC relationship clients whose trust in the entire HDFC franchise has been compromised.</p>
+
+    <h3 class="section-h3">5.3 Other Major Bancassurance Arrangements in India</h3>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Major Bancassurance Partnerships — Indian Banking Sector</caption>
+        <thead><tr><th>Bank</th><th>Insurance Partner(s)</th><th>Model</th></tr></thead>
+        <tbody>
+          <tr><td>SBI</td><td>SBI Life Insurance, SBI General Insurance</td><td>Subsidiary model — bank holds majority equity</td></tr>
+          <tr><td>ICICI Bank</td><td>ICICI Prudential Life, ICICI Lombard General</td><td>Joint venture with Prudential (life) and Fairfax (general)</td></tr>
+          <tr><td>Axis Bank</td><td>Max Life Insurance (26% stake)</td><td>Strategic equity partnership with distribution agreement</td></tr>
+          <tr><td>Kotak Mahindra Bank</td><td>Kotak Life Insurance</td><td>Wholly-owned subsidiary model</td></tr>
+          <tr><td>HDFC Bank</td><td>HDFC Life, HDFC ERGO</td><td>Group entity model post HDFC–HDFC Bank merger</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The bancassurance model, for all its commercial logic, carries its own embedded trust risk. Insurance products — particularly unit-linked investment plans (ULIPs), term plans, and annuities — are complex long-duration commitments. When banks mis-sell these products by overstating returns, understating risks, or prioritising high-commission products over suitability, the damage to depositor trust is severe and lasting. IRDA data consistently shows bancassurance mis-selling as among the top sources of insurance complaints. Incentive structures that reward cross-sell volumes without adequate suitability checks create a structural conflict of interest baked into the bancassurance model.</p>
+  </section>
+
+  <!-- ─── PART VI ─────────────────────── -->
+  <section id="part6">
+    <div class="part-header" data-part="Part VI">
+      <h2>The Deposit Landscape of Indian Banking (2025–26)</h2>
+    </div>
+
+    <h3 class="section-h3">6.1 Aggregate Deposit Position</h3>
+    <p>As of early 2026, total deposits in the Indian banking system have crossed approximately Rs. 220 lakh crore (Rs. 220 trillion), making India's deposit base among the largest in Asia. Fixed deposits remain the dominant form of household savings, reflecting the cultural preference for capital safety and guaranteed returns. According to RBI data, over 24.23 million fixed deposits are currently active in India, with a total value exceeding Rs. 103 trillion.</p>
+    <p>CASA (Current Account + Savings Account) deposits, which represent the lowest-cost funding source for banks, have come under pressure in the post-pandemic environment. As RBI raised repo rates from 4% to 6.5% between 2022 and 2023 (before beginning a calibrated easing cycle), depositors shifted money from low-yield savings accounts into higher-return fixed deposits. The CASA ratio for HDFC Bank — once a key competitive strength above 40% — declined significantly post-merger as the bank absorbed HDFC Ltd's balance sheet, which was wholesale-funded.</p>
+
+    <div class="chart-block">
+      <div class="chart-title">Indian Banking Deposit Composition — Approximate Outstanding (2025–26, Rs. Lakh Crore)</div>
+      <div class="chart-canvas-wrap" style="height:280px">
+        <canvas id="depositChart"></canvas>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Deposit Landscape — Indian Banking System (2025–26)</caption>
+        <thead><tr><th>Deposit Category</th><th>Approximate Outstanding (2025–26)</th></tr></thead>
+        <tbody>
+          <tr><td>Total Scheduled Commercial Bank Deposits</td><td>~Rs. 220 lakh crore</td></tr>
+          <tr><td>Fixed Deposits (total)</td><td>~Rs. 103 lakh crore</td></tr>
+          <tr><td>Current Account Deposits</td><td>~Rs. 18.5 lakh crore</td></tr>
+          <tr><td>Savings Account Deposits</td><td>~Rs. 59.7 lakh crore</td></tr>
+          <tr><td>NRI Deposits (NRE + NRO + FCNR)</td><td>~Rs. 15–17 lakh crore (estimated)</td></tr>
+          <tr><td>HDFC Bank Deposits (standalone)</td><td>~Rs. 25 lakh crore</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-h3">6.2 The Loans-to-Deposits Gap — A Growing Systemic Risk</h3>
+    <p>One of the most structurally dangerous trends in Indian banking over the past two to three years has been the accelerating divergence between loan growth and deposit growth. Credit in the Indian banking system grew at approximately 12–15% year-on-year through 2023 and 2024, while deposit growth lagged at 10–12%. For HDFC Bank, this gap was particularly pronounced. Post-merger, the bank's credit-to-deposit (CD) ratio — the percentage of deposits deployed as loans — rose to levels that attracted direct RBI scrutiny.</p>
+    <p>A high CD ratio is not inherently problematic, but it creates fragility. Banks with elevated CD ratios are more dependent on wholesale funding (certificate of deposits, bonds, inter-bank borrowings) to support loan growth. This wholesale funding is more expensive, more volatile, and more sensitive to market confidence than retail deposits. When institutional confidence deteriorates — as it did briefly after the Chakraborty resignation — wholesale funding costs rise, compressing margins and potentially triggering liquidity stress.</p>
+
+    <div class="chart-block">
+      <div class="chart-title">Credit Growth vs. Deposit Growth — Indian Banking System YoY % (2019–2025)</div>
+      <div class="chart-canvas-wrap" style="height:280px">
+        <canvas id="creditDepositChart"></canvas>
+      </div>
+    </div>
+
+    <p>The RBI has repeatedly signalled concern about the system-wide loan-deposit gap. Governor Shaktikanta Das, in multiple post-MPC press conferences, directly addressed the need for banks to focus on deposit mobilisation as the foundation for sustainable credit growth. HDFC Bank's management acknowledged this gap and set deposit mobilisation as the bank's top strategic priority for FY 2024–25 — a commitment that coincided with the governance tensions now in public view.</p>
+  </section>
+
+  <!-- ─── PART VII ────────────────────── -->
+  <section id="part7">
+    <div class="part-header" data-part="Part VII">
+      <h2>Trust in Crisis — The Systemic Failure of Indian Banking Ethics</h2>
+    </div>
+
+    <h3 class="section-h3">7.1 The Architecture of Betrayal</h3>
+    <p>Trust in banking is not an abstract virtue. It is a measurable economic quantity — one that, once destroyed, has quantifiable costs. When HDFC Bank's chairman resigned citing ethical differences, the market extracted Rs. 1 lakh crore in value within hours. When YES Bank collapsed in 2020, CASA ratios at competing banks surged as depositors moved to perceived safety. When PMC Bank's fraud was revealed in 2019, depositors formed queues outside branches and many died of stress-related illness.</p>
+    <p>The Indian banking system's trust deficit has not arrived without warning. It has accumulated across decades, through a series of recurring failures that share common structural causes: incentive misalignment, governance capture, regulatory forbearance, and the persistent preference of management for short-term profit extraction over long-term depositor protection.</p>
+
+    <h3 class="section-h3">7.2 Real-Life Cases of Trust Breakdown</h3>
+
+    <div class="crisis-card" data-num="1">
+      <div class="crisis-card-year">Case 1 — Punjab &amp; Maharashtra Co-operative Bank Fraud (2019)</div>
+      <div class="crisis-card-title">Rs. 6,500 Crore Fraud — 900,000 Depositors Frozen</div>
+      <div class="crisis-card-body">PMC Bank's management, in collusion with the HDIL Group, extended fraudulent loans totalling approximately Rs. 6,500 crore — more than 73% of the bank's entire loan book — to a single borrower group. These were concealed through over 21,000 fictitious accounts. When discovered in September 2019, RBI placed withdrawal restrictions. Over 900,000 depositors were frozen out of their savings. Several elderly depositors, dependent on these savings for medical treatment, died in the weeks following the announcement. The case exposed the regulatory grey zone in co-operative bank oversight — split between the RBI and state registrars.</div>
+    </div>
+
+    <div class="crisis-card" data-num="2">
+      <div class="crisis-card-year">Case 2 — YES Bank Crisis (2020)</div>
+      <div class="crisis-card-title">AT1 Write-Off, Rs. 30,000 Crore in Bad Loans, CEO Arrested</div>
+      <div class="crisis-card-body">Under founder Rana Kapoor, YES Bank extended increasingly reckless credit to distressed real estate developers, infrastructure companies, and NBFCs. NPA figures were systematically understated; RBI inspections consistently found actual NPAs exceeding disclosed levels. By the time RBI initiated a bailout in March 2020 — led by SBI — actual bad loans had reached approximately Rs. 30,000 crore. The AT1 bond write-off of Rs. 8,415 crore destroyed retail investor wealth overnight. Rana Kapoor was arrested on money laundering and corruption charges. The YES Bank collapse became the emblematic case of concentrated management power overwhelming independent governance.</div>
+    </div>
+
+    <div class="crisis-card" data-num="3">
+      <div class="crisis-card-year">Case 3 — IL&FS Collapse (2018)</div>
+      <div class="crisis-card-title">Rs. 91,000 Crore Debt, Credit Rating Failure, NBFC Contagion</div>
+      <div class="crisis-card-body">Infrastructure Leasing and Financial Services (IL&FS) accumulated Rs. 91,000 crore in debt across 300+ subsidiaries. When it defaulted on commercial paper in September 2018, it triggered a liquidity crisis across the NBFC sector. Mutual funds with IL&FS exposure froze redemptions. Housing finance companies faced existential funding stress. Most damaging: credit rating agencies — ICRA, CRISIL, CARE — maintained investment-grade ratings until days before the default. The combined failure of auditors (BSR and Deloitte) and rating agencies destroyed confidence in India's entire financial oversight ecosystem.</div>
+    </div>
+
+    <div class="crisis-card" data-num="4">
+      <div class="crisis-card-year">Case 4 — IndusInd Bank Accounting Irregularities (2025)</div>
+      <div class="crisis-card-title">Rs. 1,500–2,000 Crore Balance Sheet Adjustment, CEO Exit</div>
+      <div class="crisis-card-body">IndusInd Bank disclosed in 2025 that accounting irregularities in its derivatives portfolio required a balance-sheet adjustment of approximately Rs. 1,500–2,000 crore. CEO Sumant Kathpalia resigned. SEBI investigated insider trading allegations around timing of executive share sales before the public announcement. The episode demonstrated that even mid-tier private sector banks are susceptible to governance failure when internal controls over complex financial products are inadequate.</div>
+    </div>
+
+    <div class="crisis-card" data-num="5">
+      <div class="crisis-card-year">Case 5 — IDFC First Bank Chandigarh Fraud (2026)</div>
+      <div class="crisis-card-title">Rs. 590 Crore Suspected Fraud — Promptly Resolved</div>
+      <div class="crisis-card-body">Earlier in 2026, IDFC First Bank disclosed a Rs. 590 crore suspected fraud at its Chandigarh branch involving unauthorised transactions linked to Haryana government accounts. The bank conducted a forensic audit, suspended implicated staff, cooperated with investigators, and ultimately settled all claims for Rs. 645 crore with no further discrepancies found. Although resolved promptly and transparently, the incident underscored that fraud risk remains endemic across the banking system regardless of tier or ownership structure.</div>
+    </div>
+
+    <h3 class="section-h3">7.3 Why Banks Keep Losing Trust: Structural Causes</h3>
+    <p>The common thread across these cases is not individual moral failure — although that exists in abundance. It is structural: misaligned incentives, inadequate independent governance, regulatory forbearance, and the institutional capture of the very mechanisms designed to protect depositors.</p>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <caption>Structural Causes of Trust Deficit in Indian Banking</caption>
+        <thead><tr><th>Structural Cause</th><th>How It Manifests</th></tr></thead>
+        <tbody>
+          <tr><td>Incentive Misalignment</td><td>Bank relationship managers and senior executives are rewarded for loan disbursement, product sales, and short-term fee income. They are not penalised for mis-selling discovered years later. This creates systematic pressure to prioritise sales over suitability.</td></tr>
+          <tr><td>Governance Capture</td><td>Independent directors are often nominees of promoters, government appointees with insufficient expertise, or simply unwilling to challenge management. The Chakraborty resignation is notable precisely because it represents the rare exception: an independent director who refused to remain complicit.</td></tr>
+          <tr><td>Regulatory Forbearance</td><td>RBI has historically allowed deteriorating banks extended periods of corrective action — restructuring schemes, special mention accounts, evergreening — before invoking Prompt Corrective Action (PCA). This forbearance frequently converts manageable problems into catastrophic ones.</td></tr>
+          <tr><td>Information Asymmetry</td><td>Depositors, retail bondholders, and small investors lack the analytical capacity to evaluate bank risk. They rely on ratings, regulatory communications, and management representations — all of which have failed systematically in each case above.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── PART VIII ───────────────────── -->
+  <section id="part8">
+    <div class="part-header" data-part="Part VIII">
+      <h2>The HDFC Bank Crucible — Specific Challenges</h2>
+    </div>
+
+    <h3 class="section-h3">8.1 Challenge 1: The AT1 Bond Scandal and Mis-Selling Ethics</h3>
+    <p>The AT1 bond crisis at HDFC Bank is, at its core, a product suitability failure compounded by institutional dishonesty. Between approximately 2018 and 2023, relationship managers at HDFC Bank's Dubai International Financial Centre (DIFC) branch and Bahrain operations allegedly positioned Credit Suisse AT1 bonds as safe alternatives to FCNR (Foreign Currency Non-Repatriable) deposits — a product category familiar to NRI investors as capital-safe. Complaints allege that relationship managers inflated client income documentation to qualify them as 'sophisticated investors' eligible to purchase AT1 instruments, obtained client signatures on pre-filled or blank forms, and deliberately suppressed disclosure of the bail-in risk.</p>
+    <p>When Credit Suisse collapsed in March 2023 and the bonds were written to zero, clients who believed they held a safe, high-yield fixed-term product discovered they had lost their entire investment. The instrument they held had no maturity, no capital protection, and no recourse. The DFSA flagged these lapses in September 2025, restricting the branch from onboarding new clients. As recently as October 2025, HDFC Bank's management stated publicly that it had not come across any instances of mis-selling. By March 2026, three senior executives had been terminated and the chairman had resigned.</p>
+    <p>This sequence — mis-selling, investor losses, years of inaction, regulatory intervention, management denial, belated internal investigation, then belated terminations — is a textbook case of institutional culture prioritising revenue protection over ethical accountability. That it took a chairman's resignation to bring it to light indicates not that the system eventually self-corrected, but that it required an outlier of personal integrity to force accountability.</p>
+
+    <h3 class="section-h3">8.2 Challenge 2: The HDFC Merger — Integration Complexity</h3>
+    <p>The merger of HDFC Limited into HDFC Bank, completed in July 2023, was the largest financial sector merger in Indian history, creating a combined entity with total assets exceeding Rs. 27 lakh crore. The strategic logic was sound: HDFC Ltd's Rs. 7 lakh crore mortgage book gave HDFC Bank the largest home loan portfolio in India; HDFC Bank's low-cost CASA deposits gave the combined entity access to cheaper funding than the housing finance company had available.</p>
+    <p>But the execution complexity was underestimated. HDFC Ltd's loan book was funded primarily through long-tenure bonds and wholesale borrowings — expensive liabilities that lowered the combined entity's net interest margin. The mortgage portfolio carried embedded credit risk from the real estate sector, which was itself under stress. The credit-to-deposit ratio of the combined entity rose sharply, drawing RBI attention. Integration of technology systems, human resources, compliance frameworks, and risk management processes across two large institutions — HDFC Bank with approximately 175,000 employees and HDFC Ltd with its own structure — was a multi-year operational challenge with no precedent in Indian banking.</p>
+    <p>Chakraborty himself acknowledged during his tenure that the full benefits of the merger had not yet been realised. The bank's share price, which had once been the gold standard of private sector banking quality, underperformed the Nifty Bank index significantly through 2024 and 2025. The market's impatience with integration timeline — and its eventual expression in the 23% year-to-date decline before the resignation — reflected both legitimate earnings concerns and a loss of the premium the bank had historically commanded for governance quality.</p>
+
+    <h3 class="section-h3">8.3 Challenge 3: Loans Growing Faster Than Deposits</h3>
+    <p>The structural gap between loan growth and deposit mobilisation is HDFC Bank's most pressing near-term financial challenge, and it is not unique to HDFC. Across the Indian banking system, credit growth has consistently outpaced deposit accretion since 2022. The reasons are structural: financial intermediation deepening as more Indians enter the formal credit system; government infrastructure spending creating demand for project finance; and a consumption credit boom driven by fintechs, NBFCs, and banks competing for retail loan market share.</p>
+    <p>For HDFC Bank specifically, the credit-to-deposit ratio rose above 85% at various points post-merger — a level that the RBI considers elevated risk territory. A CD ratio above 85% indicates that a bank is relying heavily on wholesale market funding (commercial papers, certificates of deposits, market borrowings) to support its loan book. This wholesale funding is more expensive than CASA deposits, more sensitive to liquidity conditions, and more vulnerable to confidence shocks. The chairman's resignation, and the associated market turbulence, directly elevated HDFC Bank's wholesale borrowing costs — creating precisely the feedback loop that makes governance crises self-reinforcing.</p>
+
+    <h3 class="section-h3">8.4 Challenge 4: Boardroom Power Dynamics and CEO Succession</h3>
+    <p>The Chakraborty–Jagdishan tension represents a deeper structural issue in Indian corporate governance: the ambiguous boundary between a chairman's oversight role and a CEO's executive authority. In the Indian model, the RBI has insisted on separating the chairman and CEO roles at private banks — a requirement designed to strengthen independent oversight. But the effectiveness of this separation depends entirely on the willingness of the chairman to exercise genuine independence, and the willingness of the board to back the chairman over the CEO when conflicts arise.</p>
+    <p>In HDFC Bank's case, the evidence suggests that on the strategic question of Jagdishan's reappointment — which requires RBI regulatory approval — Chakraborty stood alone against the board majority. His opposition to the HDB Financial Services stake sale to Mitsubishi UFJ was similarly overruled at the board level, with the company ultimately listed instead. A chairman who consistently finds himself in the minority on consequential strategic decisions, and who observes what he regards as ethical compromises in the bank's handling of regulatory lapses, faces a binary choice: remain complicit or resign. Chakraborty chose to resign — but only after nearly two years of mounting incongruence.</p>
+
+    <div class="pull-quote">
+      <blockquote>The governance lesson is uncomfortable: the mechanisms designed to protect depositors can only function if they are backed by the institutional courage to enforce dissent. When the majority of the board supports management over an independent chair who raises ethical concerns, the entire oversight architecture collapses to a single point of personal integrity.</blockquote>
+    </div>
+  </section>
+
+  <!-- ─── PART IX ──────────────────────── -->
+  <section id="part9">
+    <div class="part-header" data-part="Part IX — Conclusion">
+      <h2>What the HDFC Crisis Tells Us About Indian Banking</h2>
+    </div>
+
+    <p>The resignation of Atanu Chakraborty from HDFC Bank on March 18, 2026, was not an aberration. It was a symptom — acute, visible, and unusually honest — of a chronic condition that runs through the entire architecture of Indian banking. From the Bank of Hindustan's collapse in 1832 to the PMC Bank depositor queues of 2019, from the YES Bank AT1 write-off to the Credit Suisse bonds mis-sold to NRI clients in Dubai, the Indian banking system has repeatedly demonstrated its capacity to convert depositor trust into institutional betrayal.</p>
+
+    <p>The mechanisms of this betrayal are not mysterious. Incentive structures reward short-term revenue generation without penalising long-term ethical failure. Governance frameworks designate independent directors and audit committees but provide them with neither the information nor the institutional backing to exercise genuine oversight. Regulators, aware of emerging stress, too often respond with forbearance rather than intervention, allowing manageable problems to compound. And investors — from rural depositors in PMC Bank to NRI clients in HDFC Bank's Dubai branch — continue to trust institutions with their savings based on brand reputation and implicit government protection, without access to the information that would allow them to evaluate actual risk.</p>
+
+    <p>The fractional reserve system, the money multiplier, and the credit expansion mechanisms that make modern banking so powerful in creating economic growth are the same mechanics that make banking so fragile. Every rupee lent is someone's deposit. Every default is someone's savings at risk. The CRR and SLR that the RBI calibrates so carefully are the narrow buffer between financial system efficiency and systemic collapse. They function only if banks operate within ethical constraints that no regulation can fully enforce.</p>
+
+    <p>The AT1 bond scandal at HDFC Bank demonstrates that the trust crisis in Indian banking is no longer confined to public sector lenders weakened by political interference and connected lending. It has reached the private sector's flagship institution — the bank that was, for a generation, the benchmark for what Indian banking could be when professionally managed, well-capitalised, and independent. If even HDFC Bank's governance infrastructure can be compromised — if its chairman must resign over ethical incongruence rather than having his concerns addressed institutionally — then the systemic trust deficit runs deeper than any specific scandal.</p>
+
+    <p>What is required is not more regulation. India already has a robust statutory framework — the Banking Regulation Act, SEBI's disclosure requirements, IRDA's suitability norms, and the RBI's supervisory arsenal. What is required is the cultural and institutional will to enforce these frameworks against powerful, profitable institutions whose failure would cause market disruption.</p>
+
+    <p>India's depositors deserve a banking system that treats their savings as a trust, not a float. India's investors deserve financial products sold by institutions that prioritise suitability over commission. India's independent directors deserve governance systems that back their oversight with institutional authority rather than board majority silencing. And India's regulators deserve the political support to act before crises become public spectacles rather than after.</p>
+
+    <div class="pull-quote">
+      <blockquote>"In banking or insurance, trust is the only thing you have to sell" — was written for a different era. But its weight has never been heavier than it is in April 2026, as India watches its largest private bank navigate the consequences of having sold something else entirely.</blockquote>
+      <cite>— Tony Montana, CORE MEDIA Blog | April 2026</cite>
+    </div>
+  </section>
+
+</main>
+
+<!-- SOURCES -->
+<section class="sources-section" id="sources">
+  <div class="sources-inner">
+    <div class="sources-heading">Sources &amp; Citations</div>
+
+    <div class="sources-category">Primary News Sources</div>
+    <ul class="sources-list">
+      <li>Disruption Banking: "Former HDFC Bank Ltd. chairman Atanu Chakraborty has provided further detail on the ethical disagreements that led to his abrupt resignation." March 30, 2026. <a href="https://www.disruptionbanking.com" target="_blank">disruptionbanking.com</a></li>
+      <li>Outlook Business: "It Was Not Only Ethics! Why HDFC Bank Chairman Atanu Chakraborty Really Quit." March 2026. <a href="https://www.outlookbusiness.com" target="_blank">outlookbusiness.com</a></li>
+      <li>Outlook Business: "Why Did Atanu Chakraborty Quit? Ex-HDFC Bank Chairman Breaks Silence on Resignation." March 2026. <a href="https://www.outlookbusiness.com" target="_blank">outlookbusiness.com</a></li>
+      <li>Business Standard: "Atanu Chakraborty's exit stems from power struggle with HDFC CEO." March 27, 2026. <a href="https://www.business-standard.com" target="_blank">business-standard.com</a></li>
+      <li>Business Standard: "Why Credit Suisse AT1 bond fallout has returned to haunt HDFC Bank." March 24, 2026. <a href="https://www.business-standard.com" target="_blank">business-standard.com</a></li>
+      <li>Gulf News: "Inside HDFC Bank Chairman Atanu Chakraborty's Exit: Dubai Regulatory Curbs, AT1 Bond Scrutiny and Governance Rift." March 2026. <a href="https://gulfnews.com" target="_blank">gulfnews.com</a></li>
+      <li>Moneylife: "Why HDFC Bank Chairman's Cryptic Exit Comment Demands Introspection." March 2026. <a href="https://www.moneylife.in" target="_blank">moneylife.in</a></li>
+      <li>The Probe: "Atanu Chakraborty Exit Exposes Gaps Inside HDFC Bank." April 4, 2026. <a href="https://theprobe.in" target="_blank">theprobe.in</a></li>
+      <li>Inventiva: "Is Atanu Chakraborty's Resignation The Hint For Another Yes Bank Type Collapse?" 2026. <a href="https://www.inventiva.co.in" target="_blank">inventiva.co.in</a></li>
+      <li>JM Financial Services / Stockify: "HDFC Bank Fires 3 Senior Executives Over AT1 Bond Mis-Selling Scandal." March 2026.</li>
+      <li>Upstox Learning Center: "What Are AT-1 Bonds." April 2026. <a href="https://upstox.com" target="_blank">upstox.com</a></li>
+      <li>Ventura Securities: "HDFC Bank Under Scrutiny After Credit Suisse AT1 Bond Crash." March 27, 2026. <a href="https://www.venturasecurities.com" target="_blank">venturasecurities.com</a></li>
+      <li>The Print / Bhargavi Zaveri-Shah: "What does a Swiss court ruling on bond wipe out mean for Yes Bank." November 2025. <a href="https://theprint.in" target="_blank">theprint.in</a></li>
+    </ul>
+
+    <div class="sources-category">Historical and Reference Sources</div>
+    <ul class="sources-list">
+      <li>Wikipedia: "Banking in India." <a href="https://en.wikipedia.org/wiki/Banking_in_India" target="_blank">en.wikipedia.org/wiki/Banking_in_India</a></li>
+      <li>Wikipedia: "List of oldest banks in India." <a href="https://en.wikipedia.org/wiki/List_of_oldest_banks_in_India" target="_blank">en.wikipedia.org/wiki/List_of_oldest_banks_in_India</a></li>
+      <li>BankBazaar: "History of Banking in India." <a href="https://www.bankbazaar.com/banks/history-of-banking-in-india.html" target="_blank">bankbazaar.com</a></li>
+      <li>PW Skills: "History of Banking in India: Evolution from Pre-Independence to Modern Era." November 2025. <a href="https://pwskills.com" target="_blank">pwskills.com</a></li>
+      <li>The Civil India: "History of Banking in India." <a href="https://www.thecivilindia.com/banking/history-of-banking-in-india/" target="_blank">thecivilindia.com</a></li>
+      <li>BYJU'S: "History of Banking in India PDF." <a href="https://byjus.com/bank-exam/history-banking-india/" target="_blank">byjus.com</a></li>
+      <li>Testbook: "First Bank of India: History and Evolution." <a href="https://testbook.com/articles/which-is-the-first-bank-of-india" target="_blank">testbook.com</a></li>
+      <li>CSJMU / Gyansanchay: "History of Banking in India — Slide." <a href="https://gyansanchay.csjmu.ac.in" target="_blank">gyansanchay.csjmu.ac.in</a></li>
+    </ul>
+
+    <div class="sources-category">Regulatory and Institutional Sources</div>
+    <ul class="sources-list">
+      <li>Reserve Bank of India: RBI Monetary Policy Statements, CRR/SLR Circulars, 2024–2026. <a href="https://www.rbi.org.in" target="_blank">rbi.org.in</a></li>
+      <li>SEBI: Annual Report on Investor Education and Protection Fund. <a href="https://www.sebi.gov.in" target="_blank">sebi.gov.in</a></li>
+      <li>Dubai Financial Services Authority (DFSA): Regulatory actions on HDFC Bank DIFC branch, September 2025.</li>
+      <li>Basel Committee on Banking Supervision: Basel III Capital Framework (2010, updated 2017). <a href="https://www.bis.org" target="_blank">bis.org</a></li>
+      <li>Indian PSU: "HDFC Bank Chairman Atanu Chakraborty Resigns, Flags Ethical Concerns." March 2026. <a href="https://indianpsu.com" target="_blank">indianpsu.com</a></li>
+      <li>Business Today: "Credit Suisse's AT1 Bonds Worth $17 Bn Written Off: How Indian Banks Are Exposed." March 21, 2023. <a href="https://www.businesstoday.in" target="_blank">businesstoday.in</a></li>
+      <li>Business Today: "Deja vu! Credit Suisse's Rs 1.4 lakh cr debt wipeout reminds investors of Yes Bank's AT1 bond saga." March 20, 2023. <a href="https://www.businesstoday.in" target="_blank">businesstoday.in</a></li>
+      <li>Vinod Kothari Consultants: "AT1 Bonds: Death before it is due?" 2023. <a href="https://vinodkothari.com" target="_blank">vinodkothari.com</a></li>
+    </ul>
+
+    <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--grey);margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+      Report prepared by Tony Montana for CORE MEDIA Blog &nbsp;|&nbsp; All rights reserved &nbsp;|&nbsp; April 2026
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-logo">CORE MEDIA BLOG</div>
+  <div class="footer-copy">© 2026 CORE MEDIA. All rights reserved. Written by Tony Montana.</div>
+</footer>
+
+<a href="#" class="back-top" id="backTop" title="Back to top">↑</a>
+
+<script>
+// ─── PROGRESS BAR ────────────────────────────────────────
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  progress.style.width = (scrollTop / docHeight * 100) + '%';
+});
+
+// ─── BACK TO TOP ─────────────────────────────────────────
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 600);
+});
+
+// ─── INTERSECTION OBSERVER — STAT CARDS, TIMELINE ────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.stat-card, .tl-item').forEach(el => observer.observe(el));
+
+// ─── GAUGE BARS ───────────────────────────────────────────
+const gaugeObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.gauge-fill').forEach(fill => {
+        const target = fill.dataset.target;
+        fill.style.width = target + '%';
+      });
+      gaugeObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.reserve-gauges').forEach(el => gaugeObserver.observe(el));
+
+// ─── CHART DEFAULTS ───────────────────────────────────────
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#6b7280';
+
+const GOLD = '#d4a017';
+const GOLD2 = '#b8860b';
+const BLUE = '#2e6da4';
+const BLUE2 = '#1a3a5c';
+const RED = '#c0392b';
+const PAPER = '#f5f0e8';
+
+// ─── INTEREST COMPARISON CHART ────────────────────────────
+(function() {
+  const years = [0,1,2,3,4,5,6,7,8,9,10];
+  const P = 100000, R = 7;
+  const simple = years.map(y => P + P * R * y / 100);
+  const compound = years.map(y => P * Math.pow(1 + R/100, y));
+  const ctx = document.getElementById('interestChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years.map(y => y === 0 ? 'Start' : 'Year ' + y),
+      datasets: [
+        {
+          label: 'Compound Interest',
+          data: compound,
+          borderColor: GOLD,
+          backgroundColor: 'rgba(212,160,23,0.08)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2.5,
+          pointRadius: 3,
+        },
+        {
+          label: 'Simple Interest',
+          data: simple,
+          borderColor: BLUE,
+          backgroundColor: 'rgba(46,109,164,0.06)',
+          fill: true,
+          tension: 0,
+          borderWidth: 2,
+          pointRadius: 3,
+          borderDash: [5,4],
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#3a4a5c', font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.dataset.label + ': ₹' + Math.round(ctx.parsed.y).toLocaleString('en-IN')
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(0,0,0,0.05)' } },
+        y: {
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { callback: v => '₹' + (v/1000).toFixed(0) + 'K' }
+        }
+      }
+    }
+  });
+})();
+
+// ─── MONEY MULTIPLIER CHART ───────────────────────────────
+(function() {
+  const labels = ['Round 1', 'Round 2', 'Round 3', 'Round 4', 'Round 5'];
+  const deposits = [10000, 7900, 6241, 4930.39, 3895.01];
+  const lent = [7900, 6241, 4930.39, 3895.01, 3077.06];
+  const ctx = document.getElementById('multiplierChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Deposit Received', data: deposits, backgroundColor: BLUE2, borderRadius: 2 },
+        { label: 'Amount Lent (79%)', data: lent, backgroundColor: GOLD, borderRadius: 2 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#3a4a5c' } } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { callback: v => '₹' + v.toLocaleString('en-IN') } }
+      }
+    }
+  });
+})();
+
+// ─── AT1 WRITE-OFF CHART ──────────────────────────────────
+(function() {
+  const ctx = document.getElementById('at1Chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['YES Bank (India)\nMarch 2020', 'Credit Suisse\nMarch 2023', 'HDFC Bank NRI Clients\n2018–2026'],
+      datasets: [{
+        label: 'Approximate Write-off / Loss (USD Billion equiv.)',
+        data: [1.0, 18.5, 0.3],
+        backgroundColor: [RED, '#8b1a1a', '#c05a2e'],
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => 'Loss: ~$' + ctx.parsed.x + 'B equiv.' } }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { callback: v => '$' + v + 'B' } },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── INSURANCE PENETRATION CHART ──────────────────────────
+(function() {
+  const ctx = document.getElementById('insuranceChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['India (2023)', 'Global Average', 'USA', 'Japan', 'South Korea', 'UK'],
+      datasets: [{
+        label: 'Life Insurance Penetration (% of GDP)',
+        data: [3.2, 7.0, 11.3, 6.8, 8.1, 9.4],
+        backgroundColor: [RED, GOLD, BLUE, BLUE2, '#2d6a4f', '#4a4a7a'],
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { callback: v => v + '%' }, max: 14 }
+      }
+    }
+  });
+})();
+
+// ─── DEPOSIT COMPOSITION CHART ────────────────────────────
+(function() {
+  const ctx = document.getElementById('depositChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Fixed Deposits', 'Savings Accounts', 'Current Accounts', 'NRI Deposits', 'Other'],
+      datasets: [{
+        data: [103, 59.7, 18.5, 16, 22.8],
+        backgroundColor: [BLUE2, GOLD, RED, BLUE, '#6b7280'],
+        borderColor: PAPER,
+        borderWidth: 3,
+        hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: { position: 'right', labels: { color: '#3a4a5c', padding: 14 } },
+        tooltip: { callbacks: { label: ctx => ctx.label + ': ~₹' + ctx.parsed + ' L Cr' } }
+      }
+    }
+  });
+})();
+
+// ─── CREDIT VS DEPOSIT GROWTH CHART ──────────────────────
+(function() {
+  const years = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25'];
+  const creditGrowth = [13.3, 6.1, 5.6, 9.6, 15.4, 14.8, 12.0];
+  const depositGrowth = [10.1, 9.0, 11.4, 9.0, 9.7, 11.2, 10.5];
+  const ctx = document.getElementById('creditDepositChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [
+        {
+          label: 'Credit Growth (YoY %)',
+          data: creditGrowth,
+          borderColor: RED,
+          backgroundColor: 'rgba(192,57,43,0.07)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2.5,
+          pointRadius: 4,
+        },
+        {
+          label: 'Deposit Growth (YoY %)',
+          data: depositGrowth,
+          borderColor: BLUE,
+          backgroundColor: 'rgba(46,109,164,0.06)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2.5,
+          pointRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#3a4a5c' } },
+        annotation: {}
+      },
+      scales: {
+        x: { grid: { color: 'rgba(0,0,0,0.05)' } },
+        y: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { callback: v => v + '%' } }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
